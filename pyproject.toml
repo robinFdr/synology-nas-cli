@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syno"
+version = "0.1.0"
+dependencies = ["requests", "requests-toolbelt", "tqdm", "urllib3"]
+
+[project.scripts]
+syno = "main:main"

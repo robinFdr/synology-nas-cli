@@ -1,0 +1,13 @@
+#!/bin/zsh
+# Wrapper to call syno from anywhere with credentials from macOS Keychain.
+# Copy to ~/bin/syno, make executable (chmod +x), and adjust the values below.
+
+export SYNO_HOST="https://your-nas.synology.me:5001"
+export SYNO_USER="your-username"
+export SYNO_REMOTE_PATH="/your/default/remote/path"
+
+# Store password in macOS Keychain once with:
+# security add-generic-password -a "$USER" -s "syno-nas" -w
+
+SYNO_PASS=$(security find-generic-password -a "$USER" -s "syno-nas" -w) \
+  exec /path/to/synology-nas-cli/.venv/bin/syno "$@"
